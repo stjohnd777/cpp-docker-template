@@ -1,0 +1,14 @@
+project(main_application)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_executable(main_app main.cpp)
+
+# Link all microservices independently
+target_link_libraries(main_app PRIVATE
+    dsj_c
+    dsj_b
+    dsj_a
+    dsj_common
+)

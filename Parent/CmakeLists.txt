@@ -1,0 +1,90 @@
+cmake_minimum_required(VERSION 3.16)
+project(CppTemplate VERSION 1.0.0 LANGUAGES CXX)
+
+# Set global C++ standard
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Enable testing
+enable_testing()
+
+# Add compile options for better debugging and warnings
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+if(MSVC)
+    add_compile_options(/W4)
+endif()
+
+# =============================================================================
+# CENTRAL DEPENDENCY MANAGEMENT
+# =============================================================================
+message(STATUS "Finding common dependencies...")
+
+# Find Eigen3
+find_package(Eigen3 3.3 REQUIRED NO_MODULE)
+message(STATUS "Found Eigen3: ${Eigen3_VERSION}")
+
+# Find OpenCV
+find_package(OpenCV REQUIRED)
+message(STATUS "Found OpenCV: ${OpenCV_VERSION}")
+
+# Find or fetch nlohmann/json
+find_package(nlohmann_json QUIET)
+
+if(NOT nlohmann_json_FOUND)
+    message(STATUS "nlohmann/json not found, fetching from GitHub...")
+    include(FetchContent)
+    FetchContent_Declare(json
+        GIT_REPOSITORY https://github.com/nlohmann/json.git
+        GIT_TAG v3.11.3
+    )
+    FetchContent_MakeAvailable(json)
+endif()
+
+# Find or fetch yaml-cpp
+find_package(yaml-cpp QUIET)
+
+if(NOT yaml-cpp_FOUND)
+    message(STATUS "yaml-cpp not found, fetching from GitHub...")
+    include(FetchContent)
+    FetchContent_Declare(yaml-cpp
+        GIT_REPOSITORY https://github.com/jbeder/yaml-cpp.git
+        GIT_TAG yaml-cpp-0.8.0
+    )
+    FetchContent_MakeAvailable(yaml-cpp)
+endif()
+
+# Create an interface library for common dependencies
+add_library(common_dependencies INTERFACE)
+target_link_libraries(common_dependencies INTERFACE
+    Eigen3::Eigen
+    ${OpenCV_LIBS}
+    nlohmann_json::nlohmann_json
+    yaml-cpp
+)
+target_include_directories(common_dependencies INTERFACE
+    ${OpenCV_INCLUDE_DIRS}
+)
+
+# Add subdirectories in dependency order
+add_subdirectory(lib_common)
+add_subdirectory(liba)
+add_subdirectory(libb)
+add_subdirectory(libc)
+add_subdirectory(Main)
+
+# Print summary
+message(STATUS "")
+message(STATUS "=== C++ Template Project Configuration Summary ===")
+message(STATUS "Project: ${PROJECT_NAME} v${PROJECT_VERSION}")
+message(STATUS "C++ Standard: ${CMAKE_CXX_STANDARD}")
+message(STATUS "Build Type: ${CMAKE_BUILD_TYPE}")
+message(STATUS "Libraries: lib_common, liba, libb, libc")
+message(STATUS "Main Application: main_app")
+message(STATUS "Testing: Enabled with Google Test")
+message(STATUS "Dependencies: Eigen3, OpenCV, nlohmann/json, yaml-cpp")
+message(STATUS "===============================================")
+message(STATUS "")

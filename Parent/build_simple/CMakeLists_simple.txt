@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.16)
+project(CppTemplate_Simple VERSION 1.0.0 LANGUAGES CXX)
+
+# Set global C++ standard
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Add subdirectories in dependency order (only libraries, skip tests)
+add_subdirectory(lib_common)
+add_subdirectory(liba)
+add_subdirectory(libb)
+add_subdirectory(libc)
+add_subdirectory(Main)
+
+# Print summary
+message(STATUS "")
+message(STATUS "=== C++ Template Project Configuration Summary ===")
+message(STATUS "Project: ${PROJECT_NAME} v${PROJECT_VERSION}")
+message(STATUS "C++ Standard: ${CMAKE_CXX_STANDARD}")
+message(STATUS "Build Type: ${CMAKE_BUILD_TYPE}")
+message(STATUS "Libraries: lib_common, liba, libb, libc")
+message(STATUS "Main Application: main_app")
+message(STATUS "New src/ structure: Successfully configured!")
+message(STATUS "===============================================")
+message(STATUS "")

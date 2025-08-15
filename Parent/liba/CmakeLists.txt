@@ -1,0 +1,28 @@
+
+project(liba)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Collect all source files
+file(GLOB_RECURSE LIBA_HEADERS "src/include/public/*.hpp" "src/include/private/*.hpp")
+file(GLOB_RECURSE LIBA_SOURCES "src/cpp/*.cpp")
+
+add_library(dsj_a STATIC
+    ${LIBA_HEADERS}
+    ${LIBA_SOURCES}
+)
+
+target_include_directories(dsj_a PUBLIC
+    src/include/public
+)
+
+target_include_directories(dsj_a PRIVATE
+    src/include/private
+)
+
+# Only link to lib_common as it's a foundational dependency
+target_link_libraries(dsj_a PUBLIC dsj_common)
+
+add_subdirectory(test)
+add_subdirectory(hello_world)
