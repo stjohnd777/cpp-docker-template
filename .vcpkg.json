@@ -1,0 +1,15 @@
+{
+  "name": "cpp-template",
+  "version": "1.0.0",
+  "builtin-baseline": "dcf6516bc3f13a7c3e8fa10de1c9c1df4a5d19b7",
+  "dependencies": [
+    { "name": "fmt", "version>=": "11.0.0" },
+    { "name": "gtest" },
+    { "name": "opencv4" },
+    { "name": "nlohmann-json" },
+    { "name": "yaml-cpp" },
+    { "name": "eigen3" },
+    { "name": "crow", "version>=": "1.0.0" },
+    { "name": "flatbuffers", "version>=": "24.3.25" }
+  ]
+}

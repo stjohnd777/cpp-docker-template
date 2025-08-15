@@ -18,5 +18,42 @@
         "titleBar.inactiveBackground": "#ff000099",
         "titleBar.inactiveForeground": "#e7e7e799"
     },
-    "peacock.color": "red"
+    "peacock.color": "red",
+    
+    // C++ and CMake settings
+    "cmake.configureOnOpen": false,
+    "cmake.buildBeforeRun": true,
+    "cmake.parallelJobs": 4,
+    "cmake.showSystemKits": false,
+    
+    // Use CMake presets
+    "cmake.useCMakePresets": "always",
+    "cmake.allowCommentsInPresetsFile": true,
+    
+    // File associations
+    "files.associations": {
+        "*.cmake": "cmake",
+        "CMakeLists.txt": "cmake",
+        "*.vcpkg": "json",
+        ".vcpkg.json": "json",
+        "vcpkg-configuration.json": "json"
+    },
+    
+    // Editor settings for C++
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "C_Cpp.default.intelliSenseMode": "windows-msvc-x64",
+    
+    // vcpkg specific settings
+    "vcpkg.general.enable": true,
+    "vcpkg.general.vcpkgPath": "./vcpkg",
+    
+    // Exclude build directories from search
+    "search.exclude": {
+        "**/build": true,
+        "**/.cache": true,
+        "**/vcpkg_installed": true,
+        "**/vcpkg/buildtrees": true,
+        "**/vcpkg/packages": true,
+        "**/vcpkg/downloads": true
+    }
 }

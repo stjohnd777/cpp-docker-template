@@ -3,8 +3,8 @@ project(lib_common_tests)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Find gtest
-find_package(GTest REQUIRED)
+# Find gtest - using vcpkg's version
+find_package(GTest CONFIG REQUIRED)
 
 # Collect all test source files
 file(GLOB_RECURSE TEST_SOURCES "*.cpp")

@@ -1,0 +1,57 @@
+# Build directories
+build/
+.cache/
+
+# vcpkg cache and installed packages
+vcpkg_installed/
+
+# IDE specific files
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+
+# Generated files
+*.user
+*.vcxproj.filters
+*.vcxproj.user
+*.sln.docstates
+
+# Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Libraries
+*.lib
+*.a
+*.so
+*.dylib
+*.dll
+
+# Object files
+*.o
+*.obj
+
+# Temporary files
+*.tmp
+*.temp

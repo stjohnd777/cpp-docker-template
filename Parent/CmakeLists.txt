@@ -19,55 +19,43 @@ if(MSVC)
 endif()
 
 # =============================================================================
-# CENTRAL DEPENDENCY MANAGEMENT
+# CENTRAL DEPENDENCY MANAGEMENT WITH VCPKG
 # =============================================================================
 message(STATUS "Finding common dependencies...")
 
-# Find Eigen3
-find_package(Eigen3 3.3 REQUIRED NO_MODULE)
+# Find dependencies - vcpkg will provide these automatically in manifest mode
+find_package(Eigen3 CONFIG REQUIRED)
 message(STATUS "Found Eigen3: ${Eigen3_VERSION}")
 
-# Find OpenCV
-find_package(OpenCV REQUIRED)
+find_package(OpenCV CONFIG REQUIRED)
 message(STATUS "Found OpenCV: ${OpenCV_VERSION}")
 
-# Find or fetch nlohmann/json
-find_package(nlohmann_json QUIET)
+find_package(nlohmann_json CONFIG REQUIRED)
+message(STATUS "Found nlohmann_json: ${nlohmann_json_VERSION}")
 
-if(NOT nlohmann_json_FOUND)
-    message(STATUS "nlohmann/json not found, fetching from GitHub...")
-    include(FetchContent)
-    FetchContent_Declare(json
-        GIT_REPOSITORY https://github.com/nlohmann/json.git
-        GIT_TAG v3.11.3
-    )
-    FetchContent_MakeAvailable(json)
-endif()
+find_package(yaml-cpp CONFIG REQUIRED)
+message(STATUS "Found yaml-cpp: ${yaml-cpp_VERSION}")
 
-# Find or fetch yaml-cpp
-find_package(yaml-cpp QUIET)
+find_package(fmt CONFIG REQUIRED)
+message(STATUS "Found fmt: ${fmt_VERSION}")
 
-if(NOT yaml-cpp_FOUND)
-    message(STATUS "yaml-cpp not found, fetching from GitHub...")
-    include(FetchContent)
-    FetchContent_Declare(yaml-cpp
-        GIT_REPOSITORY https://github.com/jbeder/yaml-cpp.git
-        GIT_TAG yaml-cpp-0.8.0
-    )
-    FetchContent_MakeAvailable(yaml-cpp)
-endif()
+find_package(GTest CONFIG REQUIRED)
+message(STATUS "Found GTest: ${GTest_VERSION}")
 
 # Create an interface library for common dependencies
 add_library(common_dependencies INTERFACE)
 target_link_libraries(common_dependencies INTERFACE
     Eigen3::Eigen
-    ${OpenCV_LIBS}
+    opencv_core
+    opencv_imgproc
+    opencv_imgcodecs
+    opencv_highgui
     nlohmann_json::nlohmann_json
-    yaml-cpp
+    yaml-cpp::yaml-cpp
+    fmt::fmt
 )
-target_include_directories(common_dependencies INTERFACE
-    ${OpenCV_INCLUDE_DIRS}
-)
+
+# Note: GTest is linked separately in test targets only
 
 # Add subdirectories in dependency order
 add_subdirectory(lib_common)
